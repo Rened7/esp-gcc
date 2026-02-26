@@ -1,0 +1,102 @@
+//==========================================
+// Builtin Data Typedefs.
+//==========================================
+#ifdef DEF_SIMD_TYPE
+DEF_SIMD_TYPE (int32x2_t,    V2SI, SI,  64, false)
+DEF_SIMD_TYPE (int8x16_t,   V16QI, QI, 128, false)
+DEF_SIMD_TYPE (int16x8_t,    V8HI, HI, 128, false)
+DEF_SIMD_TYPE (int32x4_t,    V4SI, SI, 128, false)
+DEF_SIMD_TYPE (uint32x2_t,   V2SI, SI,  64, true)
+DEF_SIMD_TYPE (uint8x16_t,  V16QI, QI, 128, true)
+DEF_SIMD_TYPE (uint16x8_t,   V8HI, HI, 128, true)
+DEF_SIMD_TYPE (uint32x4_t,   V4SI, SI, 128, true)
+DEF_SIMD_TYPE (float32x2_t,  V2SF, SF,  64, false)
+DEF_SIMD_TYPE (float32x4_t,  V4SF, SF, 128, false)
+#endif /* DEF_SIMD_TYPE */
+
+//==========================================
+// Builtin Instruction X-Macros.
+//==========================================
+#ifdef DEF_S3_BUILTIN
+/* Expands to all structured 128-bit modes in V128. */
+#define DEF_V128_BUILTINS(NAME, UNAME, ARGS, TARGET) \
+    DEF_S3_BUILTIN (NAME##_v4si,  UNAME##_V4SI,  V4SI,  ARGS, TARGET) \
+    DEF_S3_BUILTIN (NAME##_v4sf,  UNAME##_V4SF,  V4SF,  ARGS, TARGET) \
+    DEF_S3_BUILTIN (NAME##_v8hi,  UNAME##_V8HI,  V8HI,  ARGS, TARGET) \
+    DEF_S3_BUILTIN (NAME##_v16qi, UNAME##_V16QI, V16QI, ARGS, TARGET) 
+
+/* Expands to the 32-bit lane modes in V32 */
+#define DEF_V32_BUILTINS(NAME, UNAME, ARGS, TARGET) \
+    DEF_S3_BUILTIN (NAME##_v4si, UNAME##_V4SI, V4SI, ARGS, TARGET) \
+    DEF_S3_BUILTIN (NAME##_v4sf, UNAME##_V4SF, V4SF, ARGS, TARGET)
+
+/* For scalar extraction (Result is SI, source is V32) */
+#define DEF_SI_BUILTINS(NAME, UNAME, ARGS, TARGET) \
+    DEF_S3_BUILTIN (NAME##_v4si, UNAME##_V4SI, SI, ARGS, TARGET) \
+    DEF_S3_BUILTIN (NAME##_v4sf, UNAME##_V4SF, SI, ARGS, TARGET)
+
+/* Expands to the integer-only widths in VINT */
+#define DEF_VUINT_BUILTINS(NAME, UNAME, ARGS, TARGET) \
+    DEF_S3_BUILTIN (NAME##_v4si,  UNAME##_V4SI,  V4SI,  ARGS, TARGET) \
+    DEF_S3_BUILTIN (NAME##_v8hi,  UNAME##_V8HI,  V8HI,  ARGS, TARGET) \
+    DEF_S3_BUILTIN (NAME##_v16qi, UNAME##_V16QI, V16QI, ARGS, TARGET)
+
+#define DEF_VINT_BUILTINS(NAME, U_NAME, SUF, U_SUF, ARGS, TARGET) \
+    DEF_S3_BUILTIN (NAME##_s8##SUF,  U_NAME##_S8##U_SUF,  V16QI, ARGS, TARGET) \
+    DEF_S3_BUILTIN (NAME##_s16##SUF, U_NAME##_S16##U_SUF, V8HI,  ARGS, TARGET) \
+    DEF_S3_BUILTIN (NAME##_s32##SUF, U_NAME##_S32##U_SUF, V4SI,  ARGS, TARGET)
+
+/* Holdover builtin from xtensa.cc */
+DEF_S3_BUILTIN (umulsidi3, UMULSIDI3, DI, 2, true)
+
+//==========================================
+// Zero Register Instructions.
+//==========================================
+DEF_S3_BUILTIN    (ee_zero_q,    EE_ZERO_Q,    TI,   0, true)
+DEF_S3_BUILTIN    (ee_zero_accx, EE_ZERO_ACCX, VOID, 0, false)
+DEF_S3_BUILTIN    (ee_zero_qacc, EE_ZERO_QACC, VOID, 0, false)
+
+//==========================================
+// Load instructions.
+//==========================================
+DEF_V128_BUILTINS (ld_qr,          LD_QR,          2, true)
+DEF_V128_BUILTINS (ee_vld_128_ip,  EE_VLD_128_IP,  2, true)
+DEF_V128_BUILTINS (ee_vld_128_xp,  EE_VLD_128_XP,  2, true)
+DEF_V32_BUILTINS  (ee_vldbc_32,    EE_VLDBC_32,    1, true)
+DEF_V32_BUILTINS  (ee_vldbc_32_ip, EE_VLDBC_32_IP, 1, true)
+DEF_V32_BUILTINS  (ee_vldbc_32_xp, EE_VLDBC_32_XP, 1, true)
+
+//==========================================
+// Store Instructions.
+//==========================================
+DEF_V128_BUILTINS (st_qr,          ST_QR,         2, false)
+DEF_V128_BUILTINS (ee_vst_128_ip,  EE_VST_128_IP, 2, false)
+DEF_V128_BUILTINS (ee_vst_128_xp,  EE_VST_128_XP, 2, false)
+
+//==========================================
+// Data Exchange Instructions.
+//==========================================
+DEF_V128_BUILTINS (mv_qr,        MV_QR,        1, true)
+DEF_SI_BUILTINS   (ee_movi_32_a, EE_MOVI_32_A, 2, true)
+DEF_V32_BUILTINS  (ee_movi_32_q, EE_MOVI_32_Q, 3, true)
+
+//==========================================
+// Arithmetic Instructions.
+//==========================================
+DEF_VINT_BUILTINS (ee_vsubs, EE_VSUBS,         ,         , 2, true)
+DEF_VINT_BUILTINS (ee_vsubs, EE_VSUBS, _ld_incp, _LD_INCP, 4, true)
+DEF_VINT_BUILTINS (ee_vsubs, EE_VSUBS, _st_incp, _ST_INCP, 4, true)
+
+//==========================================
+// Float Instructions.
+//==========================================
+DEF_S3_BUILTIN    (ee_ldf_128_ip, EE_LDF_128_IP, V4SF, 2, true)
+DEF_S3_BUILTIN    (ee_stf_128_ip, EE_STF_128_IP, VOID, 2, false)
+
+// #undef DEF_V128_BUILTINS
+// #undef DEF_V32_BUILTINS
+// #undef DEF_SI_BUILTINS
+// #undef DEF_VUINT_BUILTINS
+// #undef DEF_VINT_BUILTINS
+
+#endif /* DEF_S3_BUILTIN */

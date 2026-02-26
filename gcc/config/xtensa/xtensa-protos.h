@@ -82,4 +82,17 @@ extern enum reg_class xtensa_regno_to_class (int regno);
 extern HOST_WIDE_INT xtensa_initial_elimination_offset (int from, int to);
 extern const char **xtensa_get_config_strings (void);
 
+/* ESP32-S3 specific builtin hooks */
+#ifdef TARGET_ESP32S3
+extern bool esp32s3_sel (HOST_WIDE_INT, int);
+extern bool esp32s3_imm (HOST_WIDE_INT);
+extern bool esp32s3_imm2 (HOST_WIDE_INT);
+extern bool esp32s3_imm4 (HOST_WIDE_INT);
+extern bool esp32s3_imm8 (HOST_WIDE_INT);
+extern bool esp32s3_imm16 (HOST_WIDE_INT);
+extern bool esp32s3_imm16f (HOST_WIDE_INT);
+extern bool esp32s3_imm256 (HOST_WIDE_INT);
+extern void esp32s3_expand_vector_init(rtx, rtx);
+#endif /* TARGET_ESP32S3 */
+
 #endif /* !__XTENSA_PROTOS_H__ */

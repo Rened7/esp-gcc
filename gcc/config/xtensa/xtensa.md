@@ -107,11 +107,11 @@
 ;; Attributes.
 
 (define_attr "type"
-  "unknown,jump,call,load,store,move,arith,multi,nop,farith,fmadd,fconv,fload,fstore,mul16,mul32,div32,mac16,rsr,wsr,entry,trap"
+  "unknown,jump,call,load,store,move,arith,multi,nop,farith,fmadd,fconv,fload,fstore,mul16,mul32,div32,mac16,rsr,wsr,entry,trap,simd_load,simd_store,simd_mul,simd_mac"
   (const_string "unknown"))
 
 (define_attr "mode"
-  "unknown,none,QI,HI,SI,DI,SF,DF,BL"
+  "unknown,none,QI,HI,SI,DI,SF,DF,BL,V2SI,V2SF,V4SI,V4SF,V8HI,V16QI"
   (const_string "unknown"))
 
 (define_attr "condjmp"
@@ -139,7 +139,7 @@
 (define_cpu_unit "loadstore")
 
 (define_insn_reservation "xtensa_any_insn" 1
-			 (eq_attr "type" "!load,fload,store,fstore,rsr,mul16,mul32,fmadd,fconv")
+			 (eq_attr "type" "!load,fload,store,fstore,rsr,mul16,mul32,fmadd,fconv,simd_load,simd_store")
 			 "nothing")
 
 (define_insn_reservation "xtensa_memory_load" 2

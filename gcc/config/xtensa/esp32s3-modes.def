@@ -1,0 +1,19 @@
+/* 128-bit Vector Modes (for QR registers) */
+VECTOR_MODE (INT,   SI, 4);  /* V4SI:  4 x 32-bit integers */
+VECTOR_MODE (FLOAT, SF, 4);  /* V4SF:  4 x 32-bit floats   */
+VECTOR_MODE (INT,   HI, 8);  /* V8HI:  8 x 16-bit integers */
+VECTOR_MODE (INT,   QI, 16); /* V16QI: 16 x 8-bit integers */
+
+/* 64-bit Vector Modes (for FR/paired registers) */
+VECTOR_MODE (INT,   SI, 2);  /* V2SI:  2 x 32-bit integers */
+VECTOR_MODE (FLOAT, SF, 2);  /* V2SF:  2 x 32-bit floats   */
+
+/* Vector Mode Int Alignement */
+ADJUST_ALIGNMENT (V2SI, 8);
+ADJUST_ALIGNMENT (V4SI, 16);
+ADJUST_ALIGNMENT (V8HI, 16);
+ADJUST_ALIGNMENT (V16QI, 16);
+
+/* Vector Mode Float Alignement */
+ADJUST_ALIGNMENT (V2SF, 8);
+ADJUST_ALIGNMENT (V4SF, 16);

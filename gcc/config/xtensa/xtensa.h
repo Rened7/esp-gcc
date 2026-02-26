@@ -348,6 +348,8 @@ enum reg_class
   RL_REGS,			/* preferred reload regs (not sp or fp) */
   GR_REGS,			/* integer registers except sp */
   AR_REGS,			/* all integer registers */
+/* ESP32-S3 PIE Extension Classes */
+  QR_REGS,        /* For q0-q7 */
   ALL_REGS,			/* all registers */
   LIM_REG_CLASSES		/* max value + 1 */
 };
@@ -484,6 +486,9 @@ typedef struct xtensa_args
 {
   int arg_words;
   int incoming;
+  /* ESP32-S3 CP Reg tracker*/
+  int qr_count;
+  int fr_count;
 } CUMULATIVE_ARGS;
 
 #define INIT_CUMULATIVE_ARGS(CUM, FNTYPE, LIBNAME, INDIRECT, N_NAMED_ARGS) \

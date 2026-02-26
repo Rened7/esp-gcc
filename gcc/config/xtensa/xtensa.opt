@@ -107,3 +107,15 @@ Fix esp32 psram cache issue by inserting NOPs in critical places.
 mdisable-hardware-atomics
 Target Mask(DISABLE_HARDWARE_ATOMICS)
 Call built-in functions for atomic operations instead of using hardware atomic instructions. This option can be used if atomic operations on some memory regions need to be emulated in software.
+
+mcp0-fpu
+Target Mask(CP0_FPU)
+Enable ESP32-S3 CP0 Single-Precision Floating Point Unit.
+
+mcp3-ai
+Target Mask(CP3_AI)
+Enable ESP32-S3 AI (PIE) Coprocessor instructions.
+
+;;mdsp-enable
+;;Target Mask(DSP_ENABLE)
+;;Enable DSP and PIE co-processor extensions and 16-byte stack alignment.
